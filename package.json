@@ -1,0 +1,23 @@
+{
+  "name": "sf-automation-framework",
+  "version": "1.0.0",
+  "description": "Salesforce automation framework with Playwright + TypeScript + jsforce API",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen"
+  },
+  "dependencies": {
+    "jsforce": "^1.11.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.42.0",
+    "@types/jsforce": "^1.11.5",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "dotenv": "^16.4.0"
+  }
+}
