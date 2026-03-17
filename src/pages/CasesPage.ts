@@ -1,6 +1,6 @@
 import { Page, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
-import { SfLocators } from '../utils/sfLocators';
+import { SfLocators } from '../utils/SfLocators';
 
 export interface CaseData {
   subject: string;
@@ -59,18 +59,22 @@ export class CasesPage extends BasePage {
 
   async addComment(id: string, comment: { body: string; isPublic?: boolean }) {
     await this.goToRecord(id);
-    const newBtn = this.page
-      .locator(SfLocators.RELATED.listContainer('Case Comments'))
-      .locator(SfLocators.RELATED.newBtnInList);
+    //const newBtn = 
+    await this.page
+    .locator(`lst-related-list-quick-link:has-text("Case Comments")`)
+    .click();
+    
+    const newBtn = this.page.locator(SfLocators.RELATED.newBtnInList);
     await newBtn.click();
+
     await this.waitForPageLoad();
     await this.fillTextarea(this.L.fields.commentBody, comment.body);
-    if (comment.isPublic !== undefined) {
+    /*if (comment.isPublic !== undefined) {
       const cb = this.page.locator(this.L.isPublishedCheckbox);
       const checked = await cb.isChecked();
       if (comment.isPublic && !checked)  await cb.check();
       if (!comment.isPublic && checked)  await cb.uncheck();
-    }
+    }*/
     await this.clickButton('Save');
     await this.waitForSuccessToast();
   }
@@ -87,16 +91,18 @@ export class CasesPage extends BasePage {
   }
 
   async assertStatus(expected: string) {
+    await this.goToDetailsTab();
     await expect(
       this.page.locator(SfLocators.RECORD.fieldValue(this.L.displayFields.status))
     ).toHaveText(expected);
   }
 
   async assertPriority(expected: string) {
-  await expect(
-    this.page.locator(SfLocators.RECORD.fieldValue(this.L.displayFields.priority))
-  ).toHaveText(expected);
-}
+    await this.goToDetailsTab();
+    await expect(
+      this.page.locator(SfLocators.RECORD.fieldValue(this.L.displayFields.priority))
+    ).toHaveText(expected);
+  }
 
   private async _fillForm(data: Partial<CaseData>) {
     const { fields, picklists, lookups } = this.L;

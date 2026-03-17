@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './BasePage';
-import { SfLocators } from '../utils/sfLocators';
+import { SfLocators } from '../utils/SfLocators';
 
 export interface AccountData {
   name: string;

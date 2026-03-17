@@ -31,7 +31,7 @@ export const SfLocators = {
 
     /** Botón genérico por label (New, Save, Edit, Delete, etc.) */
     buttonByLabel: (label: string) =>
-      `button:text-is("${label}"), a:text-is("${label}")`,
+      `button:text-is("${label}"), a:text-is("${label}"), button[title="${label}"]`,
 
     /** Div genérico por label (New, Save, Edit, Delete, etc.) */
     divByLabel: (label: string) =>
@@ -112,6 +112,9 @@ export const SfLocators = {
     stagePathActive: '.slds-path__item.slds-is-current, [data-path-item].slds-is-current',
 
     markStageComplete: 'button:text-is("Mark Stage as Complete")',
+
+    detailsTab: "//div[contains(@class,'lafPageHost')]//a[@id='detailTab__item']",
+
   },
 
   // ── List view ────────────────────────────────────────────────────────────
@@ -130,12 +133,13 @@ export const SfLocators = {
     /** Contenedor de una related list por su título */
     listContainer: (title: string) =>
       `lst-related-list-single-container:has-text("${title}"),` +
-      `records-related-list:has-text("${title}")`,
+      `records-related-list:has-text("${title}"),` +
+      `lst-related-list-quick-link:has-text("${title}")`,
 
     /** Link de nombre en una fila de related list */
     recordLink: 'a[data-refid="recordId"]',
 
-    newBtnInList: 'button:text-is("New"), a:text-is("New")',
+    newBtnInList: 'button:text-is("New"), a:text-is("New"), div:text-is("New")',
   },
 
   // ── Activity panel ───────────────────────────────────────────────────────

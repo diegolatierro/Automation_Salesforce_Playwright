@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures';
 import { TestData } from '../utils/testData';
-import { SfLocators } from '../utils/sfLocators';
+import { SfLocators } from '../utils/SfLocators';
 
 test.describe('Accounts — CRUD', () => {
   test('CREATE: new account', async ({ accountsPage }) => {

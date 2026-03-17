@@ -1,5 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
-import { SfLocators } from '../utils/sfLocators';
+import { SfLocators } from '../utils/SfLocators';
 
 export abstract class BasePage {
   constructor(protected page: Page) {}
@@ -10,6 +10,11 @@ export abstract class BasePage {
     const base = process.env.SF_BASE_URL!.replace(/\/$/, '');
     await this.page.goto(`${base}${lightningPath}`);
     await this.waitForPageLoad();
+  }
+
+  async goToDetailsTab() {
+    const tab = this.page.locator(SfLocators.RECORD.detailsTab);
+    await tab.click();
   }
 
   // ── Wait helpers ────────────────────────────────────────────────────────
